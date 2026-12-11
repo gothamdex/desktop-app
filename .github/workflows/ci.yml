@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  TAGS: desktop,production,webkit2_41
+
+jobs:
+  go:
+    name: vet, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install GTK and WebKitGTK
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet -tags "$TAGS" ./...
+      - run: go test -tags "$TAGS" ./...
+      - run: go build -tags "$TAGS" -o build/bin/gothamdex .

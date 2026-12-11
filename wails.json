@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "gothamdex",
+  "outputfilename": "gothamdex",
+  "frontend:install": "",
+  "frontend:build": "",
+  "author": {
+    "name": "GothamDEX"
+  }
+}

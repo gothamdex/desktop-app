@@ -1,0 +1,8 @@
+build/bin/
+
+# Never commit secrets or key material
+.env
+.env.*
+*.pem
+*.key
+secret*.txt
